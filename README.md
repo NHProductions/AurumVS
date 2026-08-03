@@ -1,4 +1,4 @@
-<img width="1036" height="762" alt="image" src="https://github.com/user-attachments/assets/d0d81d36-ffe6-4343-9696-b63737e8026f" /># AurumVS
+# AurumVS
 VSCode extension that adds syntax highlighting, snippet-completion, and execution for the programming language Aurum.
 
 # Installation #
