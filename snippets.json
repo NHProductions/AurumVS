@@ -1,0 +1,46 @@
+{
+    "_comment1": "This file adds snippets to VSCode",
+    "_comment2": "Each snippet has three parts: prefix, body, & description.",
+    "_comment3": "prefix is the string prefix that VSCode uses to decide if it should show the snippet.",
+    "_comment4": "body is the actual snippet; $n is a user-inputtable field.",
+    "_comment5": "description is the description for the snippet.",
+    "Create New Function": {
+        "prefix": "function",
+        "body": [
+            "function $1($2) -> $3 {",
+            "$4",
+            "}"
+        ],
+        "description": "Create a new function"
+    },
+    "Create New Struct": {
+        "prefix": "struct",
+        "body": [
+            "struct $1 {",
+            "   $2 $3;",
+            "   function $1($2 $3) -> $1 {",
+            "       this.$3 = $3;",
+            "       return this;",
+            "   }",
+            "}"
+        ],
+        "description": "Create a new struct with 1 member."
+    },
+    "Import @lalg": {
+        "prefix": "import @lalg",
+        "body": [
+            "import @math;",
+            "import @lalg;"
+        ],
+        "description": "Import @lalg with all required libraries."
+    },
+    "Import @cplx": {
+        "prefix": "import @cplx",
+        "body": [
+            "import @math;",
+            "import @cplx;"
+        ],
+        "description": "Import @cplx with all required libraries."
+    }
+
+}

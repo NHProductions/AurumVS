@@ -1,0 +1,86 @@
+{
+	"$schema": "",
+	"name": "Aurum",
+	"_comment1": "This file contains regex patterns used to classify tokens within a Aurum file.",
+	"patterns": [
+		{
+			"_comment2": "All tokens that are whole words that're either 'inf', 'NaN', 'true', 'false', or are preceded by a number, are categorized as numericSpec",
+			"name": "constant.numericSpec.aurum",
+			"match": "\\b(inf|NaN|true|false)\\b|(?<=([^a-zA-z][0-9]+|([^a-zA-z]0x[0-9A-Fa-f]+)))[cCsSiIlLfFdD]+"
+		},
+		{
+			"_comment3": "All tokens that are whole words that're either if, elif, import, return, break, containue, switch, case, else, for, or while are categorized as control.",
+			"name": "keyword.control.aurum",
+			"match": "\\b(if|elif|import|return|break|continue|switch|case|else|for|while)\\b"
+		},
+		{
+			"_comment4": "Are tokens that are either function, fnptr, ->, an identifier followed by a (, or a identifier preceded by a unary &, are categorized as function.",
+			"name": "keyword.function.aurum",
+			"match": "\\b(function|fnptr)\\b|->|[a-zA-Z_\\.]+(?=\\()|((?<![a-zA-Z_][&]+)(?<=&))[a-zA-Z_]"
+		},
+		{
+			"_comment5": "Hex, Oct, Dec, Bin, & numeric basically are just classification patterns for different bases.",
+			"name": "constant.numericHex.aurum",
+			"match": "(?<=[^a-zA-z]+)(0[xX][0-9a-fA-F\\.]+)"
+		},
+		{
+			"name": "constant.numericOct.aurum",
+			"match": "(?<=[^a-zA-z]+)(0[oO][0-7\\.]+)"
+		},
+		{
+			"name": "constant.numericDec.aurum",
+			"match": "(?<=[^a-zA-z]+)(0[dD][0-9\\.]+)"
+		},
+		{
+			"name": "constant.numericBin.aurum",
+			"match": "(?<=[^a-zA-z]+)(0[bB][0-1\\.]+)"
+		},
+		{
+			"name": "constant.numeric.aurum",
+			"match": "(?<=[^a-zA-z]+)([0-9\\.]+)"
+		},
+		{
+			"_comment6": "All tokens that are one of the below are classified as storage.type",
+			"name": "storage.type.aurum",
+			"match": "\\b(string|void|bool|char|short|int|long|uchar|ushort|uint|ulong|int8|int16|int32|int64|uint8|uint16|uint32|uint64|float|double|longdouble|double32|double64|double128)\\b"
+		},
+		{
+			"_comment7": "const is categorized as a idSpec.",
+			"name": "storage.idSpec.aurum",
+			"match": "\\b(const)\\b"
+		},
+		{
+			"_comment8": "All identifiers that follow ->, or precede another identifier, are categorized as cplxtype.",
+			"name": "storage.cplxtype.aurum",
+			"match": "\\b([a-zA-z_0-9]+)(?=[\\s][a-zA-z0-9]+)\\b|(?<=(->))\\s*([a-zA-z0-9]+)"
+		},
+		{
+			"_comment9": "All groups of characters that contain an operator are categorized as operator.",
+			"name": "keyword.operator.aurum",
+			"match": "!|=|\\+|-|/|\\*|\\^|&|\\||~|%|>|<|#"
+		},
+		{
+			"_comment10": "All characters bounded by two quotes are considered strings.",
+			"name": "string.quoted.double.aurum",
+			"begin": "\"",
+			"end": "\""
+		},
+		{
+			"_comment11": "All characters bounded by two single quotes are considered strings.",
+			"name": "string.quoted.double.aurum",
+			"begin": "'",
+			"end": "'"
+		},
+		{
+			"_comment12": "Any character that follows a ` are considered comments.",
+			"name": "comment.line.aurum",
+			"match": "`.*$"
+		},
+		{
+			"_comment13": "Any identifier that is struct gets categorized as struct.",
+			"name": "struct.aurum",
+			"match": "\\bstruct\\b"
+		}
+	],
+	"scopeName": "source.aurum"
+}

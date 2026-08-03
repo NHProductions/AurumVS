@@ -1,0 +1,201 @@
+{
+  "_comment1": "JSON doesn't natively support comments, so comments on JSON files will have to be",
+  "_comment2": "as strings.",
+
+  "_comment3": "Metadata for AurumVS",
+  "name": "aurumvs",
+  "displayName": "AurumVS",
+  "publisher": "NHProductions",
+  "description": "Adds language support & syntax highlighting for the Aurum programming language",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "_comment4": "Compilation instructions for the typescript files",
+  "activationEvents": [
+    "onCommand:extension.toAurX"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "lint": "eslint",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "@stylistic/eslint-plugin": "^2.9.0",
+    "@types/node": "^22.20.1",
+    "@types/vscode": "^1.100.0",
+    "eslint": "^9.13.0",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0"
+  },
+  "_comment5": "Features within the extension:",
+  "contributes": {
+    "_comment6": "Adds language metadata to VSCode so that it recognizes if the extension should be active or not when viewing a file.",
+    "languages": [
+      {
+        "id": "aurum",
+        "aliases": [
+          "Aurum",
+          "aurum"
+        ],
+        "extensions": [
+          ".aur",
+          ".aurx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "_comment7": "Adds commands for compilation/running Aurum files. Implementations are done in src/extension.ts",
+    "commands": [
+      {
+        "command": "extension.toAurX",
+        "title": "Aurum: Compile program to AurX"
+      },
+      {
+        "command": "extension.runAurX",
+        "title": "Aurum: Compile program to AurX, then run it"
+      },
+      {
+        "command": "extension.runAur",
+        "title": "Aurum: Interpret & Execute Program"
+      }
+    ],
+    "_comment8": "Adds the above commands to the run menu.",
+    "menus": {
+      "editor/title/run": [
+        
+          {
+            "command": "extension.runAur",
+            "group": "navigation",
+            "when": "resourceLangId == aurum"
+          },
+          {
+            "command": "extension.runAurX",
+            "group": "navigation",
+            "when": "resourceLangId == aurum"
+          },
+          {
+            "command": "extension.toAurX",
+            "group": "navigation",
+            "when": "resourceLangId == aurum"
+          }
+      ]
+    },
+    "_comment10": "Adds the textmate grammar file which is used to categorize tokens within the files using regex.",
+    "grammars": [
+      {
+        "language": "aurum",
+        "scopeName": "source.aurum",
+        "path": "./syntaxes/aurum.tmLanguage.json"
+      }
+    ],
+    "_comment11": "Using the tokens from aurum.tmLanguage.json, colors the tokens, achieving syntax highlighting.",
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": "constant.numeric.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "constant.numericHex.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "constant.numericOct.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "constant.numericDec.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "constant.numericBin.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "constant.numericSpec.aurum",
+            "settings": {
+              "foreground": "#79C0FF"
+            }
+          },
+          {
+            "scope": "struct.aurum",
+            "settings": {
+              "foreground": "#ffa657"
+            }
+          },
+          {
+            "scope": "keyword.control.aurum",
+            "settings": {
+              "foreground": "#FF7B72"
+            }
+          },
+          {
+            "scope": "storage.idSpec.aurum",
+            "settings": {
+              "foreground": "#FF7B72"
+            }
+          },
+          {
+            "scope": "storage.type.aurum",
+            "settings": {
+              "foreground": "#FF7B72"
+            }
+          },
+          {
+            "scope": "storage.cplxtype.aurum",
+            "settings": {
+              "foreground": "#ffa657"
+            }
+          },
+          {
+            "scope": "keyword.function.aurum",
+            "settings": {
+              "foreground": "#7B72FF"
+            }
+          },
+          {
+            "scope": "comment.line.aurum",
+            "settings": {
+              "foreground": "#999999"
+            }
+          },
+          {
+            "scope": "keyword.operator.aurum",
+            "settings": {
+              "foreground": "#9fe099"
+            }
+          }
+        ]
+      }
+    },
+    "_comment12": "Adds snippets to the extension.",
+    "snippets": [
+      {
+        "language": "aurum",
+        "path": "./snippets.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode": "^1.1.37"
+  }
+}
