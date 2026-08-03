@@ -5,5 +5,5 @@ VSCode extension that adds syntax highlighting, snippet-completion, and executio
 - Ensure you have [Aurum](https://github.com/NHProductions/Aurum) installed
 - Download all files
 - Move them into a folder
-- Move the folder to $USERPROFILE$/.vscode/extensions
+- Move the folder to \$USERPROFILE\$/.vscode/extensions
 - Restart VS Code
